@@ -341,6 +341,30 @@
       margin-bottom: 36px;
     }
 
+    /* ─── RETOUR EN HAUT ────────────────────────────────────── */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--blanc);
+      border: 1px solid rgba(192,169,148,.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      z-index: 200;
+      text-decoration: none;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-3px); }
+    .back-to-top svg { width: 16px; height: 16px; stroke: var(--brun); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
     /* ─── FOOTER ─────────────────────────────────────────────── */
     footer {
       text-align: center; padding: 32px; font-size: 11px; color: var(--leger);
@@ -900,11 +924,21 @@
 </div>
 
 <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<a class="back-to-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" id="backToTop" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
 <footer>
   © Sylfay by Infiligrana EI · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgu.html">CGU</a>
 </footer>
 
 <script>
+  // Bouton retour en haut
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
   function setLang(lang) {
     if (lang === 'it') {
       document.body.classList.add('it');
