@@ -210,6 +210,42 @@
     .btn-noel-ig  { border: 1px solid var(--brun); color: var(--brun); }
     .btn-noel-ig:hover { background: var(--brun); color: var(--blanc); }
 
+    /* ─── MOSAÏQUE QUINQUONCE ───────────────────────────────── */
+    .mosaic-noel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 72px;
+    }
+    .mosaic-row {
+      display: flex;
+      gap: 4px;
+    }
+    .mosaic-item {
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mosaic-row--3 .mosaic-item {
+      flex: 0 0 calc(33.333% - 3px);
+      height: 300px;
+    }
+    .mosaic-row--2 .mosaic-item {
+      flex: 0 0 calc(50% - 2px);
+      height: 360px;
+    }
+    .mosaic-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .mosaic-item:hover img { transform: scale(1.04); }
+    @media (max-width: 768px) {
+      .mosaic-row--3 .mosaic-item { height: 160px; }
+      .mosaic-row--2 .mosaic-item { height: 200px; }
+    }
+
     /* ─── ENSEMBLE HERO ──────────────────────────────────────── */
     .noel-ensemble {
       max-width: 1100px;
@@ -425,6 +461,40 @@
   <p class="tag"><span class="fr-only">Créations de saison</span><span class="it-only">Creazioni di stagione</span></p>
   <p class="fr-only">Des pièces entièrement façonnées à la main. En série très limitée, disponibles uniquement sur commande.</p>
   <p class="it-only">Pezzi interamente realizzati a mano. In serie molto limitata, disponibili solo su ordinazione.</p>
+</div>
+
+<!-- ─── MOSAÏQUE QUINQUONCE ──────────────────────────────────────── -->
+<div class="mosaic-noel">
+  <div class="mosaic-row mosaic-row--3">
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-boites-carrousel.jpg" alt="Boîtes carrousel Sylfay — édition Noël">
+    </div>
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-composition-vases.jpeg" alt="Composition Noël Sylfay — vases et guirlandes">
+    </div>
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-sapins-trio.png" alt="Sapins en plâtre sur rondins — Sylfay">
+    </div>
+  </div>
+  <div class="mosaic-row mosaic-row--2">
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-sapin-plateau.jpeg" alt="Sapin Sylfay sur plateau — Alchimies naturelles">
+    </div>
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-boite-ensemble.png" alt="Ensemble boîte, sapin et pomme de pin — Sylfay Noël">
+    </div>
+  </div>
+  <div class="mosaic-row mosaic-row--3">
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-vase-branche.jpeg" alt="Vase côtelé avec branche de pin — Sylfay">
+    </div>
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-vase-gincea.jpeg" alt="Vase Ginséa avec branche — décoration Noël Sylfay">
+    </div>
+    <div class="mosaic-item">
+      <img src="images/noel/mosaic-sapins-duo-etoiles.png" alt="Duo de sapins en plâtre avec étoiles dorées — Sylfay">
+    </div>
+  </div>
 </div>
 
 <!-- ─── ENSEMBLE HERO ─────────────────────────────────────────── -->
