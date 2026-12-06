@@ -178,6 +178,63 @@
     .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; transition: background .2s; }
     .carousel-dot.active { background: #fff; }
 
+    /* ─── PACKAGING ─────────────────────────────────────────── */
+    .pkg-section {
+      max-width: 1100px;
+      margin: 0 auto 72px;
+      padding: 0 40px;
+    }
+    .pkg-hero {
+      display: flex;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .pkg-hero-img {
+      flex: 0 0 50%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .pkg-hero-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .pkg-hero-img:hover img { transform: scale(1.03); }
+    .pkg-hero-text { flex: 1; }
+    .pkg-hero-text .tag {
+      font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--brun); display: block; margin-bottom: 18px;
+    }
+    .pkg-hero-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 36px); font-weight: 400; font-style: italic;
+      color: var(--texte); margin-bottom: 20px; line-height: 1.25;
+    }
+    .pkg-hero-text p {
+      font-size: 13px; line-height: 1.9; color: var(--leger);
+    }
+    .pkg-gallery {
+      display: flex;
+      gap: 4px;
+    }
+    .pkg-gallery-item {
+      flex: 1;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .pkg-gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .pkg-gallery-item:hover img { transform: scale(1.06); }
+    @media (max-width: 768px) {
+      .pkg-section { padding: 0 20px; }
+      .pkg-hero { flex-direction: column; gap: 28px; }
+      .pkg-hero-img { flex: 0 0 auto; width: 100%; aspect-ratio: 3/4; }
+      .pkg-gallery { flex-wrap: wrap; }
+      .pkg-gallery-item { flex: 0 0 calc(50% - 2px); }
+    }
+
     /* ─── COMMANDE ──────────────────────────────────────────── */
     .noel-commande {
       background: var(--gris);
@@ -677,6 +734,44 @@
       </div>
     </div>
 
+    <div class="produit-card has-carousel has-desc">
+      <div class="produit-card-img">
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <img src="images/objets/boite-carrousel-feerie.jpg" alt="Boîte carrousel « Féérie de l'Avent » — Sylfay">
+            <img src="images/objets/boite-carrousel-feerie-5.jpg" alt="Boîte carrousel « Féérie de l'Avent » — vue 5">
+            <img src="images/objets/boite-carrousel-feerie-2.jpg" alt="Boîte carrousel « Féérie de l'Avent » — vue 2">
+            <img src="images/objets/boite-carrousel-feerie-3.jpg" alt="Boîte carrousel « Féérie de l'Avent » — vue 3">
+            <img src="images/objets/boite-carrousel-feerie-4.png" alt="Boîte carrousel « Féérie de l'Avent » — feuillages naturels">
+          </div>
+          <button class="carousel-btn carousel-prev" aria-label="Précédent">&#8249;</button>
+          <button class="carousel-btn carousel-next" aria-label="Suivant">&#8250;</button>
+          <div class="carousel-dots">
+            <span class="carousel-dot active"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+          </div>
+        </div>
+      </div>
+      <div class="produit-card-info">
+        <p class="produit-card-name fr-only">Boîte carrousel « Féérie de l'Avent »</p>
+        <p class="produit-card-name it-only">Scatola carosello « Magia dell'Avvento »</p>
+        <p class="produit-card-price fr-only">25 €</p>
+        <p class="produit-card-price it-only">25 €</p>
+        <p class="produit-card-detail fr-only">Plâtre naturel · finition nacrée · sur commande</p>
+        <p class="produit-card-detail it-only">Gesso naturale · finitura madreperla · su ordinazione</p>
+        <div class="produit-desc">
+          <button class="produit-desc-btn" type="button"><span class="fr-only">Description</span><span class="it-only">Descrizione</span></button>
+          <div class="produit-desc-content">
+            <p class="fr-only">Une boîte en plâtre naturel aux allures de carrousel miniature, avec sa couronne dentelée et ses chevaux en relief. Coulée et finalisée à la main, en blanc naturel avec une touche nacrée pour l'éclat des fêtes. À poser sur une étagère, une table de Noël, à glisser sous le sapin ou à mettre dans une chambre d'enfant. Chaque pièce est unique. <strong>Diamètre 10 cm, hauteur 11 cm.</strong></p>
+            <p class="it-only">Una scatola in gesso naturale dall'aspetto di un carosello in miniatura, con la sua corona dentellata e i cavalli in rilievo. Colata e rifinita a mano, in bianco naturale con un tocco madreperla per il brillio delle feste. Da posare su uno scaffale, una tavola di Natale, da mettere sotto l'albero o nella cameretta di un bambino. Ogni pezzo è unico. <strong>Diametro 10 cm, altezza 11 cm.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -756,6 +851,35 @@
     </div>
   </div>
 </div>
+
+<!-- ─── PACKAGING ────────────────────────────────────────────────── -->
+<section class="pkg-section">
+  <div class="pkg-hero">
+    <div class="pkg-hero-img">
+      <img src="images/noel/packaging/pkg-sachet-detail.jpg" alt="Emballage Sylfay — sachet kraft avec orange séchée et étiquette">
+    </div>
+    <div class="pkg-hero-text">
+      <span class="tag"><span class="fr-only">Emballage · Fait main</span><span class="it-only">Confezionamento · Fatto a mano</span></span>
+      <h2><span class="fr-only">Prêt à offrir</span><span class="it-only">Pronto da regalare</span></h2>
+      <p class="fr-only">Chaque création Sylfay est emballée à la main avec soin : sachet kraft plissé, papier de soie à motifs, ficelle de jute, tranche d'orange séchée et étiquette illustrée. Un packaging pensé pour prolonger l'expérience, du geste de fabrication jusqu'au moment du cadeau.</p>
+      <p class="it-only">Ogni creazione Sylfay è confezionata a mano con cura : sacchetto kraft plissettato, carta velina decorata, spago di juta, fetta d'arancia essiccata ed etichetta illustrata. Un packaging pensato per prolungare l'esperienza, dal gesto artigianale fino al momento del regalo.</p>
+    </div>
+  </div>
+  <div class="pkg-gallery">
+    <div class="pkg-gallery-item">
+      <img src="images/noel/packaging/pkg-sachets-ensemble.jpg" alt="Sachets cadeaux Sylfay — vue d'ensemble">
+    </div>
+    <div class="pkg-gallery-item">
+      <img src="images/noel/packaging/pkg-boite-envoi.jpg" alt="Boîte d'envoi Sylfay">
+    </div>
+    <div class="pkg-gallery-item">
+      <img src="images/noel/packaging/pkg-sachets-cosmetiques.jpg" alt="Sachets cosmétiques Sylfay emballés">
+    </div>
+    <div class="pkg-gallery-item">
+      <img src="images/noel/packaging/pkg-porte-bijoux.jpg" alt="Porte-bijoux Sylfay emballé">
+    </div>
+  </div>
+</section>
 
 <!-- ─── COMMANDE ──────────────────────────────────────────────── -->
 <div class="noel-commande">
